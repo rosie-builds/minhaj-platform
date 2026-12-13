@@ -3,6 +3,7 @@ import { useI18n } from '../../lib/i18n'
 import { courseProgress, nextLesson, studentCourses, useStore } from '../../lib/store'
 import { dateLabel } from '../../lib/format'
 import { Icon } from '../../components/Icon'
+import { CourseCover } from '../../components/CourseCover'
 
 export function MyCourses() {
   const { t, L, lang } = useI18n()
@@ -50,8 +51,10 @@ export function MyCourses() {
                 (e) => e.studentId === currentStudent.id && e.courseId === course.id,
               )?.createdAt
               return (
-                <div key={course.id} className="card" style={{ display: 'grid', gridTemplateColumns: '6px 1fr auto', alignItems: 'stretch' }}>
-                  <span style={{ background: course.accent }} />
+                <div key={course.id} className="card my-course">
+                  <div className="my-course-thumb">
+                    <CourseCover course={course} />
+                  </div>
                   <div className="pad" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                     <div className="row-between wrap">
                       <h3 style={{ fontSize: 17 }}>{L(course.title)}</h3>
@@ -71,7 +74,7 @@ export function MyCourses() {
                   <div className="pad" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <Link
                       to={next ? `/learn/${course.slug}/${next.id}` : `/course/${course.slug}`}
-                      className="btn btn-sm"
+                      className="btn btn-accent btn-sm"
                     >
                       {t('my.continue')} <Icon name="arrow" size={15} />
                     </Link>

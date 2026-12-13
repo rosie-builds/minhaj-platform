@@ -43,6 +43,8 @@ const loadSession = (): Session => {
 
 type StoreValue = {
   db: DB
+  /** false on the first paint, until the stored data has been hydrated */
+  ready: boolean
   session: Session
   currentStudent: Student | null
   currentAdmin: DB['admins'][number] | null
@@ -71,9 +73,16 @@ const StoreContext = createContext<StoreValue | null>(null)
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [db, setDb] = useState<DB>(loadDB)
+  const [ready, setReady] = useState(false)
   const [session, setSession] = useState<Session>(loadSession)
   const [toast, setToast] = useState<string | null>(null)
   const toastTimer = useRef<number | null>(null)
+
+  // Hydration seam: with a remote store this is where the catalogue arrives.
+  // Until then the catalogue shows its loading state instead of an empty grid.
+  useEffect(() => {
+    setReady(true)
+  }, [])
 
   useEffect(() => {
     localStorage.setItem(DB_KEY, JSON.stringify(db))
@@ -297,6 +306,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const currentAdmin = db.admins.find((a) => a.id === session.adminId) ?? null
     return {
       db,
+      ready,
       session,
       currentStudent,
       currentAdmin,
@@ -322,6 +332,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [
     db,
+    ready,
     session,
     toast,
     notify,

@@ -8,9 +8,23 @@ import type { Level } from '../../lib/types'
 
 const levels: Level[] = ['beginner', 'intermediate', 'advanced']
 
+function CardSkeleton() {
+  return (
+    <div className="skeleton-card" aria-hidden="true">
+      <div className="sk sk-media" />
+      <div className="sk-body">
+        <span className="sk sk-line w40" />
+        <span className="sk sk-line w90" />
+        <span className="sk sk-line w70" />
+        <span className="sk sk-line w40" />
+      </div>
+    </div>
+  )
+}
+
 export function Home() {
   const { t, L } = useI18n()
-  const { db } = useStore()
+  const { db, ready } = useStore()
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<string>('all')
   const [level, setLevel] = useState<'all' | Level>('all')
@@ -44,6 +58,19 @@ export function Home() {
       hours: Math.round(minutes / 60),
     }
   }, [db, published])
+
+  const filtering = category !== 'all' || level !== 'all' || query.trim() !== ''
+  const clearFilters = () => {
+    setCategory('all')
+    setLevel('all')
+    setQuery('')
+  }
+  const resultLabel =
+    filtered.length === 1
+      ? t('home.results.one')
+      : filtered.length === 2
+        ? t('home.results.two')
+        : t('home.results.many')
 
   return (
     <main className="page">
@@ -99,11 +126,12 @@ export function Home() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t('home.search')}
               aria-label={t('home.search')}
+              type="search"
             />
           </label>
         </div>
 
-        <div className="filters">
+        <div className="filters" role="group" aria-label={t('home.catalog.sub')}>
           <button type="button" className={`chip${category === 'all' ? ' on' : ''}`} onClick={() => setCategory('all')}>
             {t('home.all')}
           </button>
@@ -113,6 +141,7 @@ export function Home() {
               type="button"
               className={`chip${category === cat.id ? ' on' : ''}`}
               onClick={() => setCategory(cat.id)}
+              aria-pressed={category === cat.id}
             >
               {L(cat.name)}
             </button>
@@ -127,18 +156,46 @@ export function Home() {
               type="button"
               className={`chip${level === item ? ' on' : ''}`}
               onClick={() => setLevel(item)}
+              aria-pressed={level === item}
             >
               {t(`level.${item}` as 'level.beginner')}
             </button>
           ))}
         </div>
 
-        {filtered.length === 0 ? (
-          <div className="empty">{t('home.empty')}</div>
+        {ready && filtered.length > 0 && (
+          <p className="results-line" role="status" aria-live="polite">
+            {filtered.length > 2 && <b>{filtered.length}</b>}
+            <span>{resultLabel}</span>
+            {filtering && (
+              <button type="button" className="btn btn-quiet btn-sm" onClick={clearFilters}>
+                {t('home.clear')}
+              </button>
+            )}
+          </p>
+        )}
+
+        {!ready ? (
+          <div className="grid-courses is-loading" aria-busy="true" aria-label={t('common.loading')}>
+            {Array.from({ length: 6 }).map((_, index) => (
+              <CardSkeleton key={index} />
+            ))}
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="empty">
+            <span className="empty-icon">
+              <Icon name="search" size={20} />
+            </span>
+            <strong>{t('home.empty.title')}</strong>
+            <p>{t('home.empty')}</p>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={clearFilters}>
+              {t('home.clear')}
+            </button>
+          </div>
         ) : (
           <div className="grid-courses">
-            {filtered.map((course, index) => (
-              <CourseCard key={course.id} course={course} index={index} />
+            {filtered.map((course) => (
+              <CourseCard key={course.id} course={course} />
             ))}
           </div>
         )}
@@ -154,14 +211,17 @@ export function Home() {
               placeItems: 'center',
               background: 'var(--accent-soft)',
               color: 'var(--accent-ink)',
-              borderRadius: 2,
+              borderRadius: 'var(--radius-sm)',
+              border: '1px solid var(--accent-line)',
             }}
           >
             <Icon name="chart" size={22} />
           </span>
           <div>
-            <h2 style={{ fontSize: 20, marginBottom: 8 }}>{t('home.how.title')}</h2>
-            <p style={{ color: 'var(--muted)', maxWidth: '70ch' }}>{t('home.how.body')}</p>
+            <h2 style={{ fontSize: 'var(--fs-h3)', marginBottom: 8 }}>{t('home.how.title')}</h2>
+            <p style={{ color: 'var(--muted)', maxWidth: '70ch', fontSize: 'var(--fs-sm)', lineHeight: 1.8 }}>
+              {t('home.how.body')}
+            </p>
             <div className="row" style={{ marginTop: 16 }}>
               <Link to="/my" className="btn btn-ghost btn-sm">
                 {t('nav.my')}

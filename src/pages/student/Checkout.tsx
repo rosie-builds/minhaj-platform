@@ -172,7 +172,7 @@ export function Checkout() {
                     </>
                   )}
                 </div>
-                <button type="button" className="btn" onClick={confirm}>
+                <button type="button" className="btn btn-accent" onClick={confirm}>
                   {t('checkout.confirm.demo')}
                 </button>
                 <p className="hint">{t('checkout.secure')}</p>

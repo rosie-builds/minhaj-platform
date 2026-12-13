@@ -52,7 +52,7 @@ const seedCourses: SeedCourse[] = [
     level: 'beginner',
     price: 750,
     instructor: { ar: 'م. أحمد شوقي', en: 'Ahmed Shawky' },
-    accent: '#3a2bf0',
+    accent: '#3531d8',
     glyph: 'PY',
     lessons: [
       ['مقدمة: إزاي الكمبيوتر بيفكر', 'Intro: how a computer thinks', 'video', 14],
@@ -80,7 +80,7 @@ const seedCourses: SeedCourse[] = [
     level: 'beginner',
     price: 950,
     instructor: { ar: 'مريم عبد الرحمن', en: 'Mariam Abdelrahman' },
-    accent: '#b0287f',
+    accent: '#8a2f6b',
     glyph: 'UX',
     lessons: [
       ['التصميم مش رسم.. التصميم حل مشكلة', 'Design is not drawing, it is solving a problem', 'video', 16],
@@ -108,7 +108,7 @@ const seedCourses: SeedCourse[] = [
     level: 'intermediate',
     price: 1200,
     instructor: { ar: 'أ. هالة منصور', en: 'Hala Mansour' },
-    accent: '#b4631a',
+    accent: '#8a4b12',
     glyph: 'AC',
     lessons: [
       ['المصطلحات اللي لازم تفهمها الأول', 'The terms you need first', 'video', 20],
@@ -135,7 +135,7 @@ const seedCourses: SeedCourse[] = [
     level: 'intermediate',
     price: 600,
     instructor: { ar: 'Mr. Karim Fathy', en: 'Karim Fathy' },
-    accent: '#0f6f9c',
+    accent: '#1f5f8b',
     glyph: 'EN',
     lessons: [
       ['Tell me about yourself', 'Tell me about yourself', 'video', 17],
@@ -161,7 +161,7 @@ const seedCourses: SeedCourse[] = [
     level: 'intermediate',
     price: 1400,
     instructor: { ar: 'م. يوسف الشريف', en: 'Youssef El Sherif' },
-    accent: '#0d7a5f',
+    accent: '#17624f',
     glyph: 'DA',
     lessons: [
       ['تنضيف البيانات قبل أي حاجة', 'Clean the data first', 'video', 24],
@@ -189,7 +189,7 @@ const seedCourses: SeedCourse[] = [
     level: 'beginner',
     price: 850,
     instructor: { ar: 'نور حسن', en: 'Nour Hassan' },
-    accent: '#c02a3c',
+    accent: '#8c2f38',
     glyph: 'DM',
     lessons: [
       ['الجمهور قبل الإعلان', 'Audience before ads', 'video', 18],
@@ -216,7 +216,7 @@ const seedCourses: SeedCourse[] = [
     level: 'advanced',
     price: 1600,
     instructor: { ar: 'م. طارق عبد الله', en: 'Tarek Abdallah' },
-    accent: '#1b2a4a',
+    accent: '#2a3346',
     glyph: 'SEC',
     lessons: [
       ['نموذج التهديد', 'Threat modelling', 'video', 22],
@@ -242,7 +242,7 @@ const seedCourses: SeedCourse[] = [
     level: 'intermediate',
     price: 400,
     instructor: { ar: 'أ. محمد الجوهري', en: 'Mohamed El Gohary' },
-    accent: '#5b3ea8',
+    accent: '#4a3a8f',
     glyph: '∂',
     lessons: [
       ['النهايات: الفكرة قبل القانون', 'Limits: the idea before the rule', 'video', 20],

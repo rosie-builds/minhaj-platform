@@ -2,7 +2,7 @@
 
 An Arabic-first course platform: video and PDF lessons, per-lesson progress, a real admin dashboard, and checkout wired for **Vodafone Cash** and **Fawry**.
 
-**Live demo:** https://rosie-builds.github.io/minhaj/
+**Live demo:** https://rosie-builds.github.io/minhaj-platform/
 
 > Demo build: the catalogue, students and payments are seeded demo data kept in your browser, and payment is simulated end to end. No merchant keys are used anywhere in this repository.
 
@@ -29,6 +29,22 @@ An Arabic-first course platform: video and PDF lessons, per-lesson progress, a r
 - Revenue: every transaction with method, reference, status, filters and a method split.
 
 ## Screenshots
+
+### Redesign · December 2026
+
+| Catalogue (desktop) | Course card |
+| --- | --- |
+| ![Catalogue desktop](screenshots/redesign-01-catalogue-desktop.png) | ![Course card](screenshots/redesign-02-course-card.png) |
+
+| Course page (desktop) | Catalogue (mobile) |
+| --- | --- |
+| ![Course page desktop](screenshots/redesign-04-course-desktop.png) | ![Catalogue mobile](screenshots/redesign-03-catalogue-mobile.png) |
+
+| Course page (mobile) |
+| --- |
+| ![Course page mobile](screenshots/redesign-05-course-mobile.png) |
+
+### Earlier build
 
 | Catalogue (Arabic) | Catalogue (English) |
 | --- | --- |

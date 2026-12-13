@@ -12,6 +12,7 @@ import {
 } from '../../lib/store'
 import { dateLabel, money } from '../../lib/format'
 import { Icon } from '../../components/Icon'
+import { CourseCover } from '../../components/CourseCover'
 
 export function CoursePage() {
   const { slug } = useParams()
@@ -39,25 +40,26 @@ export function CoursePage() {
       <div className="detail">
         <div>
           <div className="detail-head">
-            <div className="row-between wrap">
-              <span className="micro">
-                {category ? L(category.name) : ''} · {t(`level.${course.level}` as 'level.beginner')}
-              </span>
-              <span className="micro">{dateLabel(course.createdAt, lang)}</span>
+            <div className="detail-cover">
+              <CourseCover course={course} />
+              <div className="media-tags">
+                <span className="tag tag-glass">{category ? L(category.name) : ''}</span>
+                <span className="tag tag-glass">{t(`level.${course.level}` as 'level.beginner')}</span>
+              </div>
             </div>
-            <h1>{L(course.title)}</h1>
-            <p style={{ color: 'var(--muted)', maxWidth: '62ch' }}>{L(course.summary)}</p>
-            <div className="detail-meta" style={{ marginTop: 16 }}>
-              <span>
-                <Icon name="book" size={14} /> {lessons.length} {t('course.lessons')}
-              </span>
-              <span className="mono">{courseMinutes(db, course.id)} {t('course.minutes')}</span>
-              <span>
-                <Icon name="user" size={14} /> {courseStudents(db, course.id)} {t('course.students')}
-              </span>
-              <span>
-                <Icon name="user" size={14} /> {L(course.instructor)}
-              </span>
+            <div className="detail-head-body">
+              <span className="micro">{dateLabel(course.createdAt, lang)}</span>
+              <h1>{L(course.title)}</h1>
+              <p style={{ color: 'var(--muted)', maxWidth: '62ch', lineHeight: 1.8 }}>{L(course.summary)}</p>
+              <div className="detail-meta" style={{ marginTop: 18 }}>
+                <span>
+                  <Icon name="book" size={14} /> {lessons.length} {t('course.lessons')}
+                </span>
+                <span className="mono">{courseMinutes(db, course.id)} {t('course.minutes')}</span>
+                <span>
+                  <Icon name="user" size={14} /> {courseStudents(db, course.id)} {t('course.students')}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -136,7 +138,7 @@ export function CoursePage() {
               </>
             ) : (
               <>
-                <Link to={`/checkout/${course.slug}`} className="btn btn-block">
+                <Link to={`/checkout/${course.slug}`} className="btn btn-accent btn-block">
                   {t('course.enroll')}
                 </Link>
                 <p className="hint">{t('home.note')}</p>
@@ -153,10 +155,21 @@ export function CoursePage() {
           </div>
           <div className="card pad">
             <span className="micro">{t('course.instructor')}</span>
-            <p style={{ marginTop: 6, fontWeight: 500 }}>{L(course.instructor)}</p>
-            <p className="hint" style={{ marginTop: 4 }}>
-              {category ? L(category.name) : ''}
-            </p>
+            <div className="row" style={{ marginTop: 10 }}>
+              <span className="avatar" aria-hidden="true" style={{ width: 36, height: 36, flex: '0 0 36px' }}>
+                {L(course.instructor)
+                  .replace(/[.·]/g, ' ')
+                  .split(/\s+/)
+                  .filter((part) => part.length > 1)
+                  .slice(0, 2)
+                  .map((part) => Array.from(part)[0])
+                  .join('')}
+              </span>
+              <div>
+                <p style={{ fontWeight: 600, fontSize: 'var(--fs-sm)' }}>{L(course.instructor)}</p>
+                <p className="hint">{category ? L(category.name) : ''}</p>
+              </div>
+            </div>
           </div>
         </aside>
       </div>

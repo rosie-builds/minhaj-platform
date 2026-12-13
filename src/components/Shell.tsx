@@ -87,6 +87,21 @@ export function Shell() {
         </header>
         <Outlet />
       </div>
+
+      <nav className="tabbar" aria-label={t('brand')}>
+        <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
+          <Icon name="grid" size={19} />
+          <span>{t('nav.catalog')}</span>
+        </NavLink>
+        <NavLink to="/my" className={({ isActive }) => (isActive ? 'active' : '')}>
+          <Icon name="book" size={19} />
+          <span>{t('nav.my')}</span>
+        </NavLink>
+        <NavLink to="/admin" className={({ isActive }) => (isActive ? 'active' : '')}>
+          <Icon name="chart" size={19} />
+          <span>{t('nav.admin')}</span>
+        </NavLink>
+      </nav>
     </div>
   )
 }
